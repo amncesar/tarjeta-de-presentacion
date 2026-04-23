@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacto — César Méndez</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── ¿Por qué elegirme? ── */
+    .whyme-section {
+      width: 100%;
+      padding: 56px 24px 48px;
+      box-sizing: border-box;
+    }
+
+    .whyme-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .whyme-section .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #eaeef5;
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .whyme-items {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .whyme-item {
+      flex: 1 1 220px;
+      max-width: 270px;
+      background: rgba(7, 20, 42, 0.55);
+      border: 1px solid rgba(74, 158, 248, 0.28);
+      border-radius: 10px;
+      padding: 26px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .whyme-item:hover {
+      border-color: rgba(74, 158, 248, 0.6);
+      transform: translateY(-3px);
+    }
+
+    .whyme-icon {
+      width: 36px;
+      height: 36px;
+      color: #4a9ef8;
+      flex-shrink: 0;
+    }
+
+    .whyme-icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .whyme-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #4a9ef8;
+    }
+
+    .whyme-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 300;
+      line-height: 1.6;
+      color: #a8b2c4;
+    }
+
+    @media (max-width: 600px) {
+      .whyme-items {
+        flex-direction: column;
+        align-items: center;
+      }
+      .whyme-item {
+        max-width: 100%;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="constellation"></canvas>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <a class="nav-logo" href="index.html">CM</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="contacto.html" class="active">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <main class="stage">
+    <article class="card" id="card" aria-label="Contacto">
+      <span class="corner tl" aria-hidden="true"></span>
+      <span class="corner tr" aria-hidden="true"></span>
+      <span class="corner bl" aria-hidden="true"></span>
+      <span class="corner br" aria-hidden="true"></span>
+
+      <footer class="footer">
+        <div class="contact-label fade-up delay-1">Contacto Directo</div>
+
+        <h2 class="contact-heading fade-up delay-2">Agendemos una conversación</h2>
+
+        <p class="contact-desc fade-up delay-3">
+          Disponible para consultas ejecutivas, proyectos de auditoría y estrategias de ciberseguridad. Respondo en menos de 24 horas.
+        </p>
+
+        <div class="fade-up delay-4">
+          <a class="contact-email" href="mailto:amn.cesar@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="1"/>
+              <path d="m3 7 9 6 9-6"/>
+            </svg>
+            amn.cesar@gmail.com
+          </a>
+        </div>
+
+        <div class="contact-note fade-up delay-5">Respuesta garantizada · &lt; 24 horas hábiles</div>
+
+        <div class="divider fade-up delay-5" aria-hidden="true" style="margin-top: 32px;">
+          <span class="bar"></span>
+          <span class="diamond"></span>
+          <span class="bar"></span>
+        </div>
+
+        <div class="tag fade-up delay-6">
+          Confidencialidad <span>·</span> Integridad <span>·</span> Disponibilidad
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <section class="whyme-section" aria-label="¿Por qué elegirme?">
+    <div class="whyme-inner">
+      <div class="section-title fade-up delay-1">¿Por qué elegirme?</div>
+      <div class="whyme-items">
+
+        <div class="whyme-item fade-up delay-2">
+          <div class="whyme-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+          </div>
+          <div class="whyme-title">Experiencia Ejecutiva</div>
+          <div class="whyme-desc">16 años asesorando a directivos C-level en estrategias de ciberseguridad y cumplimiento normativo.</div>
+        </div>
+
+        <div class="whyme-item fade-up delay-3">
+          <div class="whyme-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <div class="whyme-title">Enfoque Integral</div>
+          <div class="whyme-desc">Combinamos visión técnica y de negocio para entregar soluciones alineadas a objetivos reales.</div>
+        </div>
+
+        <div class="whyme-item fade-up delay-4">
+          <div class="whyme-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <div class="whyme-title">Resultados Probados</div>
+          <div class="whyme-desc">90+ proyectos exitosos en 14 países con cero incidentes críticos sin resolución.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer" role="contentinfo">
+    © 2026 César Abraham Méndez Nieves · Todos los derechos reservados
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

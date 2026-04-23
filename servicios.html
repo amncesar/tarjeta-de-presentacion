@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servicios — César Méndez</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Metodología de Trabajo ── */
+    .methodology-section {
+      width: 100%;
+      padding: 56px 24px 48px;
+      box-sizing: border-box;
+    }
+
+    .methodology-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .methodology-section .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #eaeef5;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .steps {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .step {
+      flex: 1 1 180px;
+      max-width: 210px;
+      background: rgba(7, 20, 42, 0.55);
+      border: 1px solid rgba(74, 158, 248, 0.28);
+      border-radius: 10px;
+      padding: 24px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .step:hover {
+      border-color: rgba(74, 158, 248, 0.6);
+      transform: translateY(-3px);
+    }
+
+    .step-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: rgba(74, 158, 248, 0.35);
+      line-height: 1;
+    }
+
+    .step-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #4a9ef8;
+    }
+
+    .step-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 300;
+      line-height: 1.55;
+      color: #a8b2c4;
+    }
+
+    @media (max-width: 600px) {
+      .steps {
+        flex-direction: column;
+        align-items: center;
+      }
+      .step {
+        max-width: 100%;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="constellation"></canvas>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <a class="nav-logo" href="index.html">CM</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="servicios.html" class="active">Servicios</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <main class="stage">
+    <article class="card wide" id="card" aria-label="Servicios">
+      <span class="corner tl" aria-hidden="true"></span>
+      <span class="corner tr" aria-hidden="true"></span>
+      <span class="corner bl" aria-hidden="true"></span>
+      <span class="corner br" aria-hidden="true"></span>
+
+      <section class="services">
+        <div class="section-title fade-up delay-1">Áreas de Especialización</div>
+
+        <p class="section-intro fade-up delay-2">
+          Soluciones integrales de seguridad, auditoría y cumplimiento para organizaciones que exigen excelencia en la gestión de su tecnología e información.
+        </p>
+
+        <div class="pillars fade-up delay-3">
+
+          <div class="pillar">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4Z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </span>
+            <div class="pillar-title">Ciberseguridad</div>
+            <div class="pillar-sub">Estrategia y protección integral</div>
+            <ul class="pillar-list">
+              <li>Evaluación de vulnerabilidades</li>
+              <li>Respuesta a incidentes</li>
+              <li>Arquitectura de seguridad</li>
+              <li>Pruebas de penetración</li>
+            </ul>
+          </div>
+
+          <div class="pillar">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 4h12l4 4v12H4z"/>
+                <path d="M16 4v4h4"/>
+                <path d="M8 13h8M8 17h5M8 9h4"/>
+              </svg>
+            </span>
+            <div class="pillar-title">Auditoría TI</div>
+            <div class="pillar-sub">Revisión y control de tecnología</div>
+            <ul class="pillar-list">
+              <li>Auditoría de sistemas e infraestructura</li>
+              <li>Revisión de controles internos</li>
+              <li>Evaluación de plataformas cloud</li>
+              <li>Informes ejecutivos y técnicos</li>
+            </ul>
+          </div>
+
+          <div class="pillar">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2 2 20h20L12 2z"/>
+                <path d="M12 9v5M12 17h.01"/>
+              </svg>
+            </span>
+            <div class="pillar-title">Gestión de Riesgos</div>
+            <div class="pillar-sub">Identificación y mitigación</div>
+            <ul class="pillar-list">
+              <li>Análisis y valoración de riesgos</li>
+              <li>Planes de continuidad (BCP)</li>
+              <li>Recuperación ante desastres (DRP)</li>
+              <li>Evaluación de impacto al negocio</li>
+            </ul>
+          </div>
+
+          <div class="pillar">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 7h18M3 12h18M3 17h18"/>
+                <circle cx="7" cy="7" r="1.2" fill="currentColor"/>
+                <circle cx="14" cy="12" r="1.2" fill="currentColor"/>
+                <circle cx="10" cy="17" r="1.2" fill="currentColor"/>
+              </svg>
+            </span>
+            <div class="pillar-title">Cumplimiento GRC</div>
+            <div class="pillar-sub">ISO 27001 · NIST · Normativas</div>
+            <ul class="pillar-list">
+              <li>Implementación ISO/IEC 27001</li>
+              <li>Marco NIST Cybersecurity Framework</li>
+              <li>Cumplimiento regulatorio sectorial</li>
+              <li>Políticas, normas y procedimientos</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <div class="card-cta fade-up delay-5">
+        <a href="contacto.html" class="cta-btn">Agendar Consulta</a>
+        <a href="index.html" class="cta-btn">Volver al Inicio</a>
+      </div>
+    </article>
+  </main>
+
+  <section class="methodology-section" aria-label="Metodología de Trabajo">
+    <div class="methodology-inner">
+      <div class="section-title fade-up delay-1">Metodología de Trabajo</div>
+      <div class="steps">
+
+        <div class="step fade-up delay-2">
+          <div class="step-number">01</div>
+          <div class="step-title">Diagnóstico</div>
+          <div class="step-desc">Evaluación inicial del entorno tecnológico y levantamiento de activos críticos.</div>
+        </div>
+
+        <div class="step fade-up delay-3">
+          <div class="step-number">02</div>
+          <div class="step-title">Análisis</div>
+          <div class="step-desc">Identificación de vulnerabilidades, brechas de cumplimiento y superficie de ataque.</div>
+        </div>
+
+        <div class="step fade-up delay-4">
+          <div class="step-number">03</div>
+          <div class="step-title">Remediación</div>
+          <div class="step-desc">Diseño e implementación de controles técnicos y administrativos priorizados.</div>
+        </div>
+
+        <div class="step fade-up delay-5">
+          <div class="step-number">04</div>
+          <div class="step-title">Seguimiento</div>
+          <div class="step-desc">Monitoreo continuo, informes ejecutivos y ciclos de mejora documentados.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer" role="contentinfo">
+    © 2026 César Abraham Méndez Nieves · Todos los derechos reservados
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

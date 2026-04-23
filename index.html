@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>César Méndez — Ciberseguridad & Auditoría TI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── About Section ─────────────────────────────────────────── */
+    .about-section {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    /* Stats bar */
+    .about-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .about-stat {
+      flex: 1 1 160px;
+      max-width: 192px;
+      background: rgba(7, 20, 42, 0.72);
+      border: 1px solid rgba(74, 158, 248, 0.28);
+      border-radius: 12px;
+      padding: 22px 16px 18px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .about-stat:hover {
+      border-color: rgba(74, 158, 248, 0.6);
+      transform: translateY(-3px);
+    }
+
+    .about-stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #4a9ef8;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .about-stat-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #a8b2c4;
+      margin-top: 6px;
+    }
+
+    /* Bio card */
+    .about-card {
+      background: rgba(7, 20, 42, 0.72);
+      border: 1px solid rgba(74, 158, 248, 0.28);
+      border-radius: 16px;
+      padding: 44px 44px 40px;
+      backdrop-filter: blur(12px);
+    }
+
+    .about-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #4a9ef8;
+      margin-bottom: 12px;
+    }
+
+    .about-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      font-weight: 600;
+      color: #eaeef5;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .about-bio {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.93rem;
+      font-weight: 400;
+      line-height: 1.75;
+      color: #a8b2c4;
+      margin-bottom: 28px;
+      max-width: 680px;
+    }
+
+    .about-quote {
+      border-left: 3px solid #4a9ef8;
+      margin: 0 0 36px;
+      padding: 10px 0 10px 20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: #c8d3e8;
+      line-height: 1.55;
+    }
+
+    /* Divider inside card */
+    .about-inner-divider {
+      border: none;
+      border-top: 1px solid rgba(74, 158, 248, 0.18);
+      margin: 28px 0;
+    }
+
+    /* Sub-section label */
+    .about-sublabel {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #4a9ef8;
+      margin-bottom: 14px;
+    }
+
+    /* Cert badges */
+    .about-certs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .cert-badge {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #4a9ef8;
+      background: rgba(74, 158, 248, 0.1);
+      border: 1px solid rgba(74, 158, 248, 0.35);
+      border-radius: 6px;
+      padding: 5px 12px;
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .cert-badge:hover {
+      background: rgba(74, 158, 248, 0.2);
+      border-color: rgba(74, 158, 248, 0.7);
+    }
+
+    /* Industries & Education lists */
+    .about-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .about-list li {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      color: #a8b2c4;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.5;
+    }
+
+    .about-list li::before {
+      content: '·';
+      color: #4a9ef8;
+      font-size: 1.2rem;
+      line-height: 1.1;
+      flex-shrink: 0;
+    }
+
+    .about-list.two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 6px 24px;
+    }
+
+    /* Education sub-detail */
+    .edu-detail {
+      display: block;
+      font-size: 0.75rem;
+      color: #6b7a96;
+      margin-top: 2px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .about-card {
+        padding: 28px 22px 26px;
+      }
+
+      .about-stat {
+        flex: 1 1 130px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="constellation"></canvas>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <a class="nav-logo" href="index.html">CM</a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Inicio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <main class="stage">
+    <article class="card" id="card" aria-label="Presentación">
+      <span class="corner tl" aria-hidden="true"></span>
+      <span class="corner tr" aria-hidden="true"></span>
+      <span class="corner bl" aria-hidden="true"></span>
+      <span class="corner br" aria-hidden="true"></span>
+
+      <header class="header">
+        <div class="monogram-wrap">
+          <div class="orbit outer" aria-hidden="true"></div>
+          <div class="orbit" aria-hidden="true"></div>
+          <div class="monogram">CM</div>
+        </div>
+
+        <div class="eyebrow fade-up delay-1">Consultoría Ejecutiva</div>
+
+        <h1 class="name fade-up delay-2">
+          <span class="first">César Abraham</span>
+          <span class="last">Méndez Nieves</span>
+        </h1>
+
+        <div class="role fade-up delay-3">
+          Ciberseguridad <span class="sep">·</span> Auditoría TI <span class="sep">·</span> Riesgos
+        </div>
+
+        <div class="divider fade-up delay-4" aria-hidden="true">
+          <span class="bar"></span>
+          <span class="diamond"></span>
+          <span class="bar"></span>
+        </div>
+
+        <div class="slogan-wrap fade-up delay-4">
+          <p class="slogan">
+            <span class="typed" id="typed"></span>
+          </p>
+        </div>
+      </header>
+
+      <div class="card-cta fade-up delay-5">
+        <a href="servicios.html" class="cta-btn">Ver Servicios</a>
+        <a href="contacto.html" class="cta-btn">Contacto</a>
+      </div>
+    </article>
+  </main>
+
+  <section class="about-section" aria-label="Acerca de">
+
+    <!-- Stats bar -->
+    <div class="about-stats fade-up delay-1">
+      <div class="about-stat">
+        <div class="about-stat-number">16</div>
+        <div class="about-stat-label">Años de experiencia</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-number">90+</div>
+        <div class="about-stat-label">Auditorías realizadas</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-number">50+</div>
+        <div class="about-stat-label">Clientes atendidos</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-number">14</div>
+        <div class="about-stat-label">Países</div>
+      </div>
+    </div>
+
+    <!-- Bio card -->
+    <div class="about-card fade-up delay-2">
+
+      <!-- Eyebrow + heading -->
+      <p class="about-eyebrow">Perfil Profesional</p>
+      <h2 class="about-heading">César Abraham Méndez Nieves</h2>
+
+      <!-- Bio -->
+      <p class="about-bio">
+        Con más de 16 años de trayectoria en ciberseguridad y auditoría de tecnologías de la información,
+        César Abraham Méndez Nieves ha liderado programas de seguridad a escala empresarial en sectores
+        regulados de 14 países. Su enfoque combina marcos internacionales —ISO/IEC 27001, NIST y COBIT—
+        con una visión estratégica orientada al negocio, logrando cero brechas críticas sin resolver en
+        cada uno de los más de 90 compromisos de auditoría que ha dirigido.
+      </p>
+
+      <!-- Personal quote -->
+      <blockquote class="about-quote">
+        "La seguridad no es un producto, es un proceso continuo de mejora y confianza."
+      </blockquote>
+
+      <hr class="about-inner-divider" />
+
+      <!-- Certifications -->
+      <p class="about-sublabel">Certificaciones</p>
+      <div class="about-certs">
+        <span class="cert-badge">CISSP</span>
+        <span class="cert-badge">CISM</span>
+        <span class="cert-badge">ISO/IEC 27001 Lead Auditor</span>
+        <span class="cert-badge">CDPSE</span>
+        <span class="cert-badge">CompTIA Security+</span>
+      </div>
+
+      <hr class="about-inner-divider" />
+
+      <!-- Industries -->
+      <p class="about-sublabel">Industrias</p>
+      <ul class="about-list two-col">
+        <li>Banca y Finanzas</li>
+        <li>Salud</li>
+        <li>Gobierno</li>
+        <li>Telecomunicaciones</li>
+        <li>Retail</li>
+      </ul>
+
+      <hr class="about-inner-divider" />
+
+      <!-- Education -->
+      <p class="about-sublabel">Formación Académica</p>
+      <ul class="about-list">
+        <li>
+          <span>MBA en Gestión TI<span class="edu-detail">EGADE Business School</span></span>
+        </li>
+        <li>
+          <span>Ingeniería en Sistemas<span class="edu-detail">ITESM — Tecnológico de Monterrey</span></span>
+        </li>
+        <li>
+          <span>Diplomado en Derecho Digital<span class="edu-detail">Universidad Nacional Autónoma de México (UNAM)</span></span>
+        </li>
+      </ul>
+
+    </div><!-- /.about-card -->
+
+  </section><!-- /.about-section -->
+
+  <footer class="site-footer" role="contentinfo">
+    © 2026 César Abraham Méndez Nieves · Todos los derechos reservados
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
